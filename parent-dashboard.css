@@ -1,0 +1,43 @@
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #e9ecef; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Navigation Bar (same as all pages) */
+    .navbar { background: #0a2f44; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; color: white; border-bottom: 4px solid #d4af37; }
+    .navbar .logo img { height: 50px; width: auto; border-radius: 50%; }
+    .navbar .nav-links { display: flex; gap: 1.8rem; }
+    .navbar .nav-links a { color: white; text-decoration: none; font-weight: 500; padding: 0.5rem 0.2rem 0.7rem; position: relative; }
+    .navbar .nav-links a:hover { color: #d4af37; }
+    .navbar .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 4px; background: #d4af37; transition: width 0.3s; }
+    .navbar .nav-links a:hover::after { width: 100%; }
+    .navbar .nav-links a.active { color: #d4af37; font-weight: 600; }
+    .navbar .nav-links a.active::after { width: 100%; }
+    .navbar .nav-links button { background: #d4af37; color: #0a2f44; border: none; padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer; }
+    .navbar .nav-links button:hover { background: #e6c44d; }
+
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; width: 100%; }
+
+    .welcome-banner { background: white; border-radius: 20px; padding: 1.5rem 2rem; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+    .welcome-banner h2 { color: #0a2f44; }
+    .card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+    .card h3 { color: #0a2f44; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.7rem; }
+
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .app-card { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 1px solid #e2e8f0; }
+    .app-card h4 { color: #0a2f44; margin-bottom: 0.8rem; }
+    .status-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 30px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-approved { background: #d1fae5; color: #065f46; }
+    .status-rejected { background: #fee2e2; color: #991b1b; }
+    .detail-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .detail-label { color: #64748b; }
+    .detail-value { font-weight: 500; color: #1e293b; }
+
+    .btn { background: #0a2f44; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; }
+    .btn:hover { background: #1e4a6b; }
+
+    .footer { background: #0a2f44; color: #ccc; text-align: center; padding: 1.5rem; margin-top: 2rem; }
+    .footer a { color: #d4af37; text-decoration: none; }
+
+    @media (max-width: 600px) { .navbar { flex-direction: column; gap: 0.8rem; } }
+    @media (max-width: 768px) { .welcome-banner { flex-direction: column; align-items: start; gap: 1rem; } }

@@ -1,0 +1,63 @@
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #e9ecef; min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Navigation Bar */
+    .navbar { background: #0a2f44; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; color: white; border-bottom: 4px solid #d4af37; }
+    .navbar .logo img { height: 50px; width: auto;       border-radius: 50%;
+}
+    .navbar .nav-links { display: flex; gap: 1.8rem; }
+    .navbar .nav-links a { color: white; text-decoration: none; font-weight:500; padding:0.5rem 0.2rem 0.7rem; position:relative; }
+    .navbar .nav-links a:hover { color: #d4af37; }
+    .navbar .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 4px; background: #d4af37; transition: width 0.3s; }
+    .navbar .nav-links a:hover::after { width: 100%; }
+    .navbar .nav-links a.active { color: #d4af37; font-weight: 600; }
+    .navbar .nav-links a.active::after { width: 100%; }
+    .navbar .nav-links button { background: #d4af37; color: #0a2f44; border: none; padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer; }
+    .navbar .nav-links button:hover { background: #e6c44d; }
+    
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+    
+    /* Welcome header */
+    .welcome-banner { background: white; border-radius: 20px; padding: 1.5rem 2rem; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+    .welcome-banner h2 { color: #0a2f44; }
+    .logout-btn { background: none; border: 1px solid #cbd5e1; padding: 0.5rem 1.2rem; border-radius: 30px; color: #64748b; cursor: pointer; }
+    
+    /* Status card */
+    .status-card { background: white; border-radius: 20px; padding: 1.5rem 2rem; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 1.5rem; }
+    .status-badge { padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 700; text-transform: uppercase; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-approved { background: #d1fae5; color: #065f46; }
+    .status-rejected { background: #fee2e2; color: #991b1b; }
+    .status-info { flex: 1; }
+    .status-info h3 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    
+    /* Dashboard grid */
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .card h4 { color: #0a2f44; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.7rem; }
+    .detail-row { display: flex; margin-bottom: 0.8rem; }
+    .detail-label { width: 120px; font-weight: 600; color: #475569; }
+    .detail-value { color: #1e293b; }
+    
+    .timeline { list-style: none; }
+    .timeline li { display: flex; margin-bottom: 1rem; }
+    .timeline .date { width: 100px; font-weight: 600; color: #0a2f44; }
+    .timeline .event { color: #475569; }
+    
+    .doc-list { margin-bottom: 1rem; }
+    .doc-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; }
+    .upload-btn { background: #0a2f44; color: white; border: none; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem; cursor: pointer; }
+    
+    .next-step { display: flex; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid #f1f5f9; }
+    .step-checkbox { margin-right: 1rem; }
+    .step-text { flex: 1; }
+    .step-done { text-decoration: line-through; color: #94a3b8; }
+    
+    .btn { background: #0a2f44; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 30px; font-weight: 600; cursor: pointer; margin-top: 1rem; }
+    .btn-gold { background: #d4af37; color: #0a2f44; }
+    
+    .footer { background: #0a2f44; color: #ccc; text-align: center; padding: 1.5rem; margin-top: 2rem; }
+    .footer a { color: #d4af37; text-decoration: none; }
+    
+    @media (max-width: 700px) { .dashboard-grid { grid-template-columns: 1fr; } }

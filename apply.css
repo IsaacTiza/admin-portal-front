@@ -1,0 +1,38 @@
+
+    /* --- Global & Nav Styles (identical to index.html) --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #e9ecef; min-height: 100vh; display: flex; flex-direction: column; }
+    
+    .navbar { background: #0a2f44; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; color: white; border-bottom: 4px solid #d4af37; }
+    .navbar .logo img { height: 50px; width: auto;       border-radius: 50%;
+}
+    .navbar .nav-links { display: flex; gap: 1.8rem; }
+    .navbar .nav-links a { color: white; text-decoration: none; font-weight: 500; padding: 0.5rem 0.2rem 0.7rem; border-radius: 0; transition: color 0.2s; position: relative; }
+    .navbar .nav-links a:hover { color: #d4af37; }
+    .navbar .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 4px; background: #d4af37; transition: width 0.3s ease; }
+    .navbar .nav-links a:hover::after { width: 100%; }
+    .navbar .nav-links a.active { color: #d4af37; font-weight: 600; }
+    .navbar .nav-links a.active::after { width: 100%; }
+    .navbar .nav-links a.admin-link { background: #d4af37; color: #0a2f44; padding: 0.5rem 1.2rem; border-radius: 30px; }
+    .navbar .nav-links a.admin-link::after { display: none; }
+    .navbar .nav-links a.admin-link:hover { background: #e6c44d; color: #0a2f44; }
+    
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+    .form-card { background: white; border-radius: 24px; box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15); overflow: hidden; }
+    .form-header { background: #0a2f44; padding: 1.8rem 2rem; text-align: center; color: white; border-bottom: 4px solid #d4af37; }
+    .form-header h1 { font-size: 2rem; font-weight: 600; text-transform: uppercase; }
+    .form-header .welcome-text { font-size: 1rem; opacity: 0.9; margin-bottom: 0.3rem; }
+    .form-content { padding: 2.5rem; }
+    .section-title { color: #0a2f44; font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; border-left: 5px solid #d4af37; padding-left: 1rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    label { display: block; font-weight: 600; color: #1e293b; margin-bottom: 0.4rem; }
+    label .required { color: #c53030; margin-left: 4px; }
+    input, select, textarea { width: 100%; padding: 0.85rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 1rem; background: #fafbfc; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #0a2f44; box-shadow: 0 0 0 3px rgba(10,47,68,0.1); background: white; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    button { background: #0a2f44; color: white; border: none; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; border-radius: 40px; width: 100%; cursor: pointer; text-transform: uppercase; }
+    button:hover { background: #1e4a6b; transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    #message { margin-top: 1.5rem; text-align: center; font-weight: 500; padding: 0.75rem; border-radius: 8px; }
+    .footer { background: #0a2f44; color: #ccc; text-align: center; padding: 1.5rem; margin-top: 2rem; }
+    .footer a { color: #d4af37; text-decoration: none; }
+    @media (max-width: 600px) { .navbar { flex-direction: column; } .form-content { padding: 1.5rem; } .row { grid-template-columns: 1fr; } }

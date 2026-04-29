@@ -1,0 +1,37 @@
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #e9ecef; min-height: 100vh; display: flex; flex-direction: column; }
+    
+    .navbar { background: #0a2f44; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; color: white; border-bottom: 4px solid #d4af37; }
+    .navbar .logo img { height: 50px; width: auto;       border-radius: 50%;
+}
+    .navbar .nav-links { display: flex; gap: 1.8rem; }
+    .navbar .nav-links a { color: white; text-decoration: none; font-weight: 500; padding: 0.5rem 0.2rem 0.7rem; position: relative; }
+    .navbar .nav-links a:hover { color: #d4af37; }
+    .navbar .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 4px; background: #d4af37; transition: width 0.3s; }
+    .navbar .nav-links a:hover::after { width: 100%; }
+    .navbar .nav-links a.active { color: #d4af37; font-weight: 600; }
+    .navbar .nav-links a.active::after { width: 100%; }
+    .navbar .nav-links a.admin-link { background: #d4af37; color: #0a2f44; padding: 0.5rem 1.2rem; border-radius: 30px; }
+    .navbar .nav-links a.admin-link::after { display: none; }
+    .navbar .nav-links a.admin-link:hover { background: #e6c44d; }
+    
+    .container { max-width: 550px; margin: 3rem auto; padding: 0 1.5rem; flex: 1; }
+    .login-card { background: white; border-radius: 24px; box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15); overflow: hidden; }
+    .card-header { background: #0a2f44; padding: 1.8rem 2rem; text-align: center; color: white; border-bottom: 4px solid #d4af37; }
+    .card-header h2 { font-size: 1.8rem; text-transform: uppercase; }
+    .card-body { padding: 2.5rem; }
+    
+    .tab-container { display: flex; margin-bottom: 2rem; border-bottom: 2px solid #e2e8f0; }
+    .tab { flex: 1; text-align: center; padding: 0.8rem 0.2rem; cursor: pointer; font-weight: 600; color: #64748b; border-bottom: 3px solid transparent; font-size: 0.95rem; }
+    .tab.active { color: #0a2f44; border-bottom: 3px solid #d4af37; }
+    
+    .form-group { margin-bottom: 1.5rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+    input { width: 100%; padding: 0.9rem; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 1rem; }
+    button { background: #0a2f44; color: white; border: none; padding: 1rem; width: 100%; font-size: 1.1rem; font-weight: 600; border-radius: 40px; cursor: pointer; }
+    button:hover { background: #1e4a6b; }
+    #loginMessage { margin-top: 1.5rem; padding: 0.75rem; border-radius: 8px; text-align: center; }
+    .register-link { text-align: center; margin-top: 1.5rem; }
+    .footer { background: #0a2f44; color: #ccc; text-align: center; padding: 1.5rem; margin-top: 2rem; }
+    @media (max-width: 600px) { .navbar { flex-direction: column; } .card-body { padding: 1.5rem; } }

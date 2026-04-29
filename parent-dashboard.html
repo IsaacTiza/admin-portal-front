@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parent Portal | Evans Higher Secondary School</title>
+    <link rel="stylesheet" href="parent-dashboard.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <img
+          src="image.png/school-logo-white-background_917213-255784.avif"
+          alt="Evans Higher Secondary School Logo"
+        />
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apply.html">Apply</a>
+        <a href="status.html">Check Status</a>
+        <a href="parent-dashboard.html" class="active">Parent Portal</a>
+        <a href="link.html">🔗 Link Student</a>
+
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="welcome-banner">
+        <div>
+          <h2>Welcome, <span id="parentName"></span>!</h2>
+          <p style="color: #64748b">
+            Manage your children's applications below.
+          </p>
+        </div>
+        <button class="btn" onclick="window.location.href = 'apply.html'">
+          + New Application
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>📋 Your Children's Applications</h3>
+        <div id="applicationsContainer" class="app-grid">
+          <p>Loading applications...</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 Evans Higher Secondary School. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      const API_BASE = "http://localhost:5000/api/auth";
+      const token = localStorage.getItem("token");
+      const role = localStorage.getItem("role");
+      const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+      if (!token || role !== "parent") window.location.href = "login.html";
+
+      const authHeaders = { headers: { Authorization: `Bearer ${token}` } };
+
+      document.getElementById("parentName").textContent =
+        user.fullname || "Parent";
+
+      async function loadStudents() {
+        const container = document.getElementById("applicationsContainer");
+        try {
+          const res = await axios.get(
+            `${API_BASE}/parent/students`,
+            authHeaders,
+          );
+          const students = res.data.data;
+
+          if (!students.length) {
+            container.innerHTML = `<p>No linked students found. Contact admin to link your children's accounts. <a href="apply.html">Submit a new application</a>.</p>`;
+            return;
+          }
+
+          container.innerHTML = students
+            .map(
+              (s) => `
+          <div class="app-card">
+            <h4>${s.fullname}</h4>
+            <span class="status-badge ${s.isverified ? "status-approved" : "status-pending"}">
+              ${s.isverified ? "✅ Approved" : "⏳ Pending"}
+            </span>
+            <div class="detail-row"><span class="detail-label">Grade:</span><span class="detail-value">${s.grade}</span></div>
+            <div class="detail-row"><span class="detail-label">Email:</span><span class="detail-value">${s.email}</span></div>
+            <div class="detail-row"><span class="detail-label">Phone:</span><span class="detail-value">${s.phone}</span></div>
+            <div class="detail-row"><span class="detail-label">Submitted:</span><span class="detail-value">${new Date(s.createdAt).toLocaleDateString()}</span></div>
+            ${s.isverified ? `<button class="btn" onclick="alert('Admission letter for ${s.fullname} will be available soon.')">📜 View Letter</button>` : ""}
+          </div>
+        `,
+            )
+            .join("");
+        } catch (err) {
+          if (err.response?.status === 401 || err.response?.status === 403) {
+            window.location.href = "login.html";
+          }
+          container.innerHTML = `<p>❌ Failed to load students.</p>`;
+        }
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.clear();
+        window.location.href = "login.html";
+      });
+
+      loadStudents();
+    </script>
+  </body>
+</html>
